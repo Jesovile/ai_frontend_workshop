@@ -15,6 +15,18 @@ npm test              # API flow tests (node:test)
 
 The Vite dev server proxies `/api` to the API, so open http://localhost:5173.
 
+### Docker Compose
+
+```bash
+docker compose up -d --build   # http://localhost:8088
+docker compose down
+```
+
+- `api` – Node server (internal only, port 4000, health-checked)
+- `web` – nginx serving the built React app; proxies `/api/` to `api`, falls back to `index.html` for client routes
+
+Change the published port with `WEB_PORT=9000 docker compose up -d`.
+
 Demo accounts: `demo@office.test / demo123`, `alice@office.test / alice123`.
 
 ## Flows
